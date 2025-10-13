@@ -1766,6 +1766,7 @@ function startServer() {
             if (config?.integrations?.IPLookup?.enabled && peer_ip != '::1') {
                 dataObject.peer_geo = await getPeerGeoLocation(peer_ip);
             }
+            dataObject.peer_info.join_server_time = new Date().toISOString();
 
             const data = checkXSS(dataObject);
 
