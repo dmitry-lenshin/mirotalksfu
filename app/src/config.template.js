@@ -1289,6 +1289,11 @@ module.exports = {
             whiteboard: {
                 whiteboardLockButton: process.env.SHOW_WB_LOCK !== 'false',
             },
+
+            // Users with such names will be invisible in meeting. Usefull for bots
+            invisibleUsers: {
+                userNames: process.env.INVISIBLE_USERS || '',
+            }
         },
     },
 
