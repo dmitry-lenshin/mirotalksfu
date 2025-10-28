@@ -120,6 +120,9 @@ let BUTTONS = {
     whiteboard: {
         whiteboardLockButton: true, // presenter
     },
+    invisibleUsers: {
+        userNames: '',
+    }
     //...
 };
 

@@ -221,6 +221,10 @@
     max-width: 100%;
 }
 
+.invisible-peer {
+    display: none!important;
+}
+
 .expand-video .dropdown-button {
     cursor: pointer;
     position: relative;

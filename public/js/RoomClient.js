@@ -2669,7 +2669,7 @@ class RoomClient {
                 }
                 vb.addEventListener('click', (e) => e.stopPropagation());
 
-                this.getPeerVideoContainer(this.peer_id).appendChild(d);
+                this.getPeerVideoContainer(this.peer_id, this.peer_name).appendChild(d);
 
                 await this.attachMediaStream(elem, stream, type, 'Producer');
 
@@ -3179,7 +3179,8 @@ class RoomClient {
                 }
                 vb.addEventListener('click', (e) => e.stopPropagation());
 
-                this.videoMediaContainer.appendChild(d);
+                this.getPeerVideoContainer(remotePeerId, peer_name).appendChild(d);
+                // this.videoMediaContainer.appendChild(d);
 
                 await this.attachMediaStream(elem, stream, type, 'Consumer');
 
@@ -3442,7 +3443,7 @@ class RoomClient {
         }
         vb.addEventListener('click', (e) => e.stopPropagation());
 
-        this.getPeerVideoContainer(peer_id).appendChild(d);
+        this.getPeerVideoContainer(peer_id, peer_name).appendChild(d);
         BUTTONS.videoOff.muteAudioButton && this.handleAU(au.id);
 
         if (remotePeer) {
@@ -3705,18 +3706,29 @@ class RoomClient {
             });
     }
 
-    getPeerVideoContainer(peer_id) {
+    getPeerVideoContainer(peer_id, peer_name) {
         let peerContainer = document.querySelector(`div.peer-video-container[data-peer-id="${peer_id}"]`);
-        console.log('peerContainer', peerContainer, peer_id)
         if (!peerContainer) {
             peerContainer = document.createElement('div');
             peerContainer.classList.add('peer-video-container');
             peerContainer.dataset.peerId = peer_id;
             this.videoMediaContainer.appendChild(peerContainer);
         }
-
+        if (this.isPeerNameInvisible(peer_name)) {
+            peerContainer.classList.add('invisible-peer');
+        }
         return peerContainer;
-        return this.videoMediaContainer;
+    }
+
+    isPeerNameInvisible(peer_name) {
+        const invisibleUserNames = BUTTONS.invisibleUsers?.userNames;
+        console.log('invisibleUserNames', invisibleUserNames)
+        if (!invisibleUserNames) {
+            return false;
+        }
+        const namesToHide = new Set(invisibleUserNames.split(',').map(name => name.trim()));
+        console.log('namesToHide', namesToHide, peer_name)
+        return namesToHide.has(peer_name);
     }
 
     event(evt) {
