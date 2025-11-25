@@ -4711,14 +4711,14 @@ function getParticipantsList(peers) {
         const chatgpt_active = rc.chatPeerName === 'ChatGPT' ? ' active' : '';
 
         li = `
-        <li 
-            id="ChatGPT" 
+        <li
+            id="ChatGPT"
             data-to-id="ChatGPT"
             data-to-name="ChatGPT"
-            class="clearfix${chatgpt_active}" 
+            class="clearfix${chatgpt_active}"
             onclick="rc.showPeerAboutAndMessages(this.id, 'ChatGPT', '', event)"
         >
-            <img 
+            <img
                 src="${image.chatgpt}"
                 alt="avatar"
             />
@@ -4736,14 +4736,14 @@ function getParticipantsList(peers) {
         const deepSeek_active = rc.chatPeerName === 'DeepSeek' ? ' active' : '';
 
         li += `
-        <li 
-            id="DeepSeek" 
+        <li
+            id="DeepSeek"
             data-to-id="DeepSeek"
             data-to-name="DeepSeek"
-            class="clearfix${deepSeek_active}" 
+            class="clearfix${deepSeek_active}"
             onclick="rc.showPeerAboutAndMessages(this.id, 'DeepSeek', '', event)"
         >
-            <img 
+            <img
                 src="${image.deepSeek}"
                 alt="avatar"
             />
@@ -4761,10 +4761,10 @@ function getParticipantsList(peers) {
     <li id="all"
         data-to-id="all"
         data-to-name="all"
-        class="clearfix${public_chat_active}" 
+        class="clearfix${public_chat_active}"
         onclick="rc.showPeerAboutAndMessages(this.id, 'all', '', event)"
     >
-        <img 
+        <img
             src="${image.all}"
             alt="avatar"
         />
@@ -4777,11 +4777,11 @@ function getParticipantsList(peers) {
     if (!isRulesActive || isPresenter) {
         li += `
         <div style="class="dropdown">
-            <button 
-                class="dropdown-toggle" 
-                type="button" 
-                id="${socket.id}-chatDropDownMenu" 
-                data-bs-toggle="dropdown" 
+            <button
+                class="dropdown-toggle"
+                type="button"
+                id="${socket.id}-chatDropDownMenu"
+                data-bs-toggle="dropdown"
                 aria-expanded="false"
                 style="float: right"
             >
@@ -4846,16 +4846,16 @@ function getParticipantsList(peers) {
             // PRESENTER HAS MORE OPTIONS
             if (isRulesActive && isPresenter) {
                 li += `
-                <li 
+                <li
                     id='${peer_id}'
-                    data-to-id="${peer_id}" 
+                    data-to-id="${peer_id}"
                     data-to-name="${peer_name}"
-                    class="clearfix${peer_chat_active}" 
+                    class="clearfix${peer_chat_active}"
                     onclick="rc.showPeerAboutAndMessages(this.id, '${peer_name}', '${peer_avatar}', event)"
                 >
                     <img
                         src="${avatarImg}"
-                        alt="avatar" 
+                        alt="avatar"
                     />
                     <div class="about">
                         <div class="name">${peer_name_limited}</div>
@@ -4863,11 +4863,11 @@ function getParticipantsList(peers) {
                     </div>
 
                     <div style="class="dropdown">
-                        <button 
-                            class="dropdown-toggle" 
-                            type="button" 
-                            id="${peer_id}-chatDropDownMenu" 
-                            data-bs-toggle="dropdown" 
+                        <button
+                            class="dropdown-toggle"
+                            type="button"
+                            id="${peer_id}-chatDropDownMenu"
+                            data-bs-toggle="dropdown"
                             aria-expanded="false"
                             style="float: right"
                         >
@@ -4901,7 +4901,7 @@ function getParticipantsList(peers) {
 
                     <br/>
 
-                    <div class="about-buttons mt5"> 
+                    <div class="about-buttons mt5">
                         <button class="ml5" id='${peer_id}___pAudio' onclick="rc.peerAction('me',this.id,'mute')">${peer_audio}</button>
                         <button class="ml5" id='${peer_id}___pVideo' onclick="rc.peerAction('me',this.id,'hide')">${peer_video}</button>
                         <button class="ml5" id='${peer_id}___pScreen' onclick="rc.peerAction('me',this.id,'stop')">${peer_screen}</button>
@@ -4915,23 +4915,23 @@ function getParticipantsList(peers) {
                         <button class="ml5" >${peer_hand}</button>`;
                 }
 
-                li += ` 
+                li += `
                     </div>
                 </li>
                 `;
             } else {
                 // GUEST USER
                 li += `
-                <li 
-                    id='${peer_id}' 
+                <li
+                    id='${peer_id}'
                     data-to-id="${peer_id}"
                     data-to-name="${peer_name}"
-                    class="clearfix${peer_chat_active}" 
+                    class="clearfix${peer_chat_active}"
                     onclick="rc.showPeerAboutAndMessages(this.id, '${peer_name}', '${peer_avatar}', event)"
                 >
-                <img 
+                <img
                     src="${avatarImg}"
-                    alt="avatar" 
+                    alt="avatar"
                 />
                     <div class="about">
                         <div class="name">${peer_name_limited}</div>
@@ -4943,11 +4943,11 @@ function getParticipantsList(peers) {
                 if (!isBroadcastingEnabled) {
                     li += `
                     <div style="class="dropdown">
-                        <button 
-                            class="dropdown-toggle" 
-                            type="button" 
-                            id="${peer_id}-chatDropDownMenu" 
-                            data-bs-toggle="dropdown" 
+                        <button
+                            class="dropdown-toggle"
+                            type="button"
+                            id="${peer_id}-chatDropDownMenu"
+                            data-bs-toggle="dropdown"
                             aria-expanded="false"
                             style="float: right"
                         >
@@ -4969,7 +4969,7 @@ function getParticipantsList(peers) {
                 li += `
                     <br/>
 
-                    <div class="about-buttons mt5"> 
+                    <div class="about-buttons mt5">
                         <button class="ml5" id='${peer_id}___pAudio' onclick="rc.peerGuestNotAllowed('audio')">${peer_audio}</button>
                         <button class="ml5" id='${peer_id}___pVideo' onclick="rc.peerGuestNotAllowed('video')">${peer_video}</button>
                         <button class="ml5" id='${peer_id}___pScreen' onclick="rc.peerGuestNotAllowed('screen')">${peer_screen}</button>
@@ -4979,11 +4979,11 @@ function getParticipantsList(peers) {
                 //         <button class="ml5" >${peer_presenter}</button>`;
 
                 if (peer_info.peer_hand) {
-                    li += ` 
+                    li += `
                         <button class="ml5" >${peer_hand}</button>`;
                 }
 
-                li += ` 
+                li += `
                     </div>
                 </li>
                 `;
@@ -5237,7 +5237,7 @@ function handleAspectRatio() {
 }
 
 function adaptAspectRatio(participantsCount) {
-    /* 
+    /*
         ['0:0', '4:3', '16:9', '1:1', '1:2'];
     */
     let desktop,
@@ -5703,27 +5703,27 @@ function showAbout() {
                     BRAND.about?.html && BRAND.about.html.trim() !== ''
                         ? BRAND.about.html
                         : `
-                            <button 
-                                id="support-button" 
-                                data-umami-event="Support button" 
+                            <button
+                                id="support-button"
+                                data-umami-event="Support button"
                                 onclick="window.open('https://codecanyon.net/user/miroslavpejic85', '_blank')">
                                 <i class="fas fa-heart"></i> Support
                             </button>
                             <br /><br /><br />
-                            Author: 
-                            <a 
-                                id="linkedin-button" 
-                                data-umami-event="Linkedin button" 
-                                href="https://www.linkedin.com/in/miroslav-pejic-976a07101/" 
-                                target="_blank"> 
+                            Author:
+                            <a
+                                id="linkedin-button"
+                                data-umami-event="Linkedin button"
+                                href="https://www.linkedin.com/in/miroslav-pejic-976a07101/"
+                                target="_blank">
                                 Miroslav Pejic
                             </a>
                             <br /><br />
-                            Email: 
-                            <a 
-                                id="email-button" 
-                                data-umami-event="Email button" 
-                                href="mailto:miroslav.pejic.85@gmail.com?subject=MiroTalk SFU info"> 
+                            Email:
+                            <a
+                                id="email-button"
+                                data-umami-event="Email button"
+                                href="mailto:miroslav.pejic.85@gmail.com?subject=MiroTalk SFU info">
                                 miroslav.pejic.85@gmail.com
                             </a>
                             <br /><br />

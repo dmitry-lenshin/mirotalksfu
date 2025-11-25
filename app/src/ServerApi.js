@@ -46,6 +46,7 @@ module.exports = class ServerApi {
                         peer_audio,
                         peer_screen,
                         peer_hand,
+                        peer_lobby,
                         os_name,
                         os_version,
                         browser_name,
@@ -58,6 +59,7 @@ module.exports = class ServerApi {
                     audio: peer_audio,
                     screen: peer_screen,
                     hand: peer_hand,
+                    lobby: peer_lobby ?? false,
                     os: os_name ? `${os_name} ${os_version}` : '',
                     browser: browser_name ? `${browser_name} ${browser_version}` : '',
                 })
