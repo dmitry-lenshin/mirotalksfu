@@ -2570,7 +2570,7 @@ class RoomClient {
     }
 
     async handleProducer(id, type, stream) {
-        let elem, vb, vp, ts, d, p, i, au, pip, fs, pm, pb, pn, pv, mv, spn;
+        let elem, vb, vp, ts, d, p, i, au, pip, fs, pm, pb, pn, pv, mv;
         switch (type) {
             case mediaType.video:
             case mediaType.screen:
@@ -2612,11 +2612,7 @@ class RoomClient {
                 p = document.createElement('p');
                 p.id = this.peer_id + '__name';
                 p.className = html.userName;
-                spn = document.createElement('span');
-                spn.className = 'notranslate';
-                spn.innerHTML = (isPresenter ? '⭐️ ' : '') + this.peer_name + ' (me)';
-                p.appendChild(spn);
-
+                p.innerText = (isPresenter ? '⭐️ ' : '') + this.peer_name + ' (me)';
 
                 i = document.createElement('i');
                 i.id = this.peer_id + '__hand';
@@ -3359,7 +3355,7 @@ class RoomClient {
 
     setVideoOff(peer_info, remotePeer = false) {
         //console.log('setVideoOff', peer_info);
-        let d, vb, i, h, au, sf, sm, sv, gl, ban, ko, p, pm, pb, pv, spn;
+        let d, vb, i, h, au, sf, sm, sv, gl, ban, ko, p, pm, pb, pv;
 
         const { peer_id, peer_name, peer_avatar, peer_audio, peer_presenter } = peer_info;
 
@@ -3398,10 +3394,7 @@ class RoomClient {
         p = document.createElement('p');
         p.id = peer_id + '__name';
         p.className = html.userName;
-        spn = document.createElement('span');
-        spn.className = 'notranslate';
-        spn.innerHTML = (isPresenter ? '⭐️ ' : '') + this.peer_name + ' (me)';
-        p.appendChild(spn);
+        p.innerText = (peer_presenter ? '⭐️ ' : '') + peer_name + (remotePeer ? '' : ' (me) ');
 
         h = document.createElement('i');
         h.id = peer_id + '__hand';
@@ -3783,32 +3776,32 @@ class RoomClient {
         const bgColor = `rgb(${red}, ${green}, ${blue})`;
         const textColor = '#ffffff';
         const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-        width="${avatarImgSize}px"
-        height="${avatarImgSize}px"
-        viewBox="0 0 ${avatarImgSize} ${avatarImgSize}"
+        <svg xmlns="http://www.w3.org/2000/svg" 
+        xmlns:xlink="http://www.w3.org/1999/xlink" 
+        width="${avatarImgSize}px" 
+        height="${avatarImgSize}px" 
+        viewBox="0 0 ${avatarImgSize} ${avatarImgSize}" 
         version="1.1">
-            <circle
-                fill="${bgColor}"
-                width="${avatarImgSize}"
-                height="${avatarImgSize}"
-                cx="${avatarImgSize / 2}"
-                cy="${avatarImgSize / 2}"
+            <circle 
+                fill="${bgColor}" 
+                width="${avatarImgSize}" 
+                height="${avatarImgSize}" 
+                cx="${avatarImgSize / 2}" 
+                cy="${avatarImgSize / 2}" 
                 r="${avatarImgSize / 2}"
             />
-            <text
-                x="50%"
-                y="50%"
-                style="color:${textColor};
-                line-height:1;
+            <text 
+                x="50%" 
+                y="50%" 
+                style="color:${textColor}; 
+                line-height:1; 
                 font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Fira Sans, Droid Sans, Helvetica Neue, sans-serif"
-                alignment-baseline="middle"
-                text-anchor="middle"
-                font-size="${Math.round(avatarImgSize * 0.4)}"
-                font-weight="normal"
-                dy=".1em"
-                dominant-baseline="middle"
+                alignment-baseline="middle" 
+                text-anchor="middle" 
+                font-size="${Math.round(avatarImgSize * 0.4)}" 
+                font-weight="normal" 
+                dy=".1em" 
+                dominant-baseline="middle" 
                 fill="${textColor}">${peerName.substring(0, 2).toUpperCase()}
             </text>
         </svg>`;
@@ -5367,9 +5360,9 @@ class RoomClient {
 
         const formatMessage = this.formatMsg(getMsg);
         const speechButton = this.isSpeechSynthesisSupported
-            ? `<button
-                    id="msg-speech-${chatMessagesId}"
-                    class="mr5"
+            ? `<button 
+                    id="msg-speech-${chatMessagesId}" 
+                    class="mr5" 
                     onclick="rc.speechElementText('message-${chatMessagesId}')">
                     <i class="fas fa-volume-high"></i>
                 </button>`
@@ -5380,10 +5373,10 @@ class RoomClient {
             : `${timeAndName}<img src="${getImg}" alt="avatar" />`;
 
         const newMessageHTML = `
-            <li id="msg-${chatMessagesId}"
-                data-from-id="${getFromId}"
+            <li id="msg-${chatMessagesId}"  
+                data-from-id="${getFromId}" 
                 data-from-name="${getFromName}"
-                data-to-id="${getToId}"
+                data-to-id="${getToId}" 
                 data-to-name="${getToName}"
                 class="clearfix"
             >
@@ -5394,16 +5387,16 @@ class RoomClient {
                     <span class="text-start" id="message-${chatMessagesId}"></span>
                     <hr/>
                     <div class="about-buttons mt5">
-                        <button
-                            id="msg-copy-${chatMessagesId}"
-                            class="mr5"
+                        <button 
+                            id="msg-copy-${chatMessagesId}" 
+                            class="mr5" 
                             onclick="rc.copyToClipboard('message-${chatMessagesId}')">
                             <i class="fas fa-paste"></i>
                         </button>
                         ${speechButton}
-                        <button
-                            id="msg-delete-${chatMessagesId}"
-                            class="mr5"
+                        <button 
+                            id="msg-delete-${chatMessagesId}"   
+                            class="mr5" 
                             onclick="rc.deleteMessage('msg-${chatMessagesId}')">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -6818,7 +6811,7 @@ class RoomClient {
                 position: 'top',
                 title: 'Recording',
                 html: `<div style="text-align: left;">
-                🔴 ${recType} Recording Info:
+                🔴 ${recType} Recording Info: 
                 ${recordingInfo}
                 ${recordingMsg}
                 </div>`,
@@ -6922,8 +6915,8 @@ class RoomClient {
             null,
             image.recording,
             null,
-            `${icons.user} ${peer_name}
-            <br /><br />
+            `${icons.user} ${peer_name} 
+            <br /><br /> 
             <span>🔴 ${action}</span>
             <br />`
         );
@@ -7106,8 +7099,8 @@ class RoomClient {
                 this.leftMsgAvatar,
                 this.peer_name,
                 this.peer_id,
-                `${icons.fileSend} File send:
-                <br/>
+                `${icons.fileSend} File send: 
+                <br/> 
                 <ul>
                     <li>Name: ${this.fileToSend.name}</li>
                     <li>Size: ${this.bytesToSize(this.fileToSend.size)}</li>
@@ -7148,8 +7141,8 @@ class RoomClient {
             this.rightMsgAvatar,
             this.incomingFileInfo.peer_name,
             this.incomingFileInfo.peer_id,
-            `${icons.fileReceive} File receive:
-            <br/>
+            `${icons.fileReceive} File receive: 
+            <br/> 
             <ul>
                 <li>From: ${this.incomingFileInfo.peer_name}</li>
                 <li>Id: ${this.incomingFileInfo.peer_id}</li>
@@ -8407,7 +8400,7 @@ class RoomClient {
     }
 
     toggleVolumeInput(volumeInput, volumeValue) {
-        /*
+        /* 
             If the producer has changed the volume from the default value of 100,
             disable the volume input control on the consumer side to prevent further adjustments.
             Otherwise, keep the input enabled if the volume is still at 100.
@@ -9389,12 +9382,12 @@ class RoomClient {
             const isSensitiveChat = !['all', 'ChatGPT', 'DeepSeek'].includes(peer_id) && title.length > 15;
             const truncatedTitle = isSensitiveChat ? `${title.substring(0, 10)}*****` : title;
             return `
-                <img class="all-participants-img"
+                <img class="all-participants-img" 
                     style="border: var(--border); width: 43px; margin-right: 5px; cursor: pointer;"
-                    id="chatShowParticipantsList"
+                    id="chatShowParticipantsList" 
                     src="${image.users}"
                     alt="participants"
-                    onclick="rc.toggleShowParticipants()"
+                    onclick="rc.toggleShowParticipants()" 
                 />
                 <a data-toggle="modal" data-target="#view_info">
                     <img src="${imgSrc}" alt="avatar" />
